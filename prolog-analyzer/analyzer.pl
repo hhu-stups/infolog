@@ -2059,27 +2059,36 @@ dependency(Module, Name) :-
   assert_if_new(depends_on(Module,UnwrappedName)).
 
 
-x_unwrap_module(chrsrc(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(library(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(probsrc(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(kodkodsrc(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(probcspsrc(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(probpromela(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(bparser(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(plugins(X),Y) :- !, remove_opt_path(X,Y).
 x_unwrap_module(abstract_domains(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(tclsrc(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(smt_solvers_interface(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(probporsrc(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(prozsrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(bparser(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(cbcsrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(chrsrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(covsrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(disproversrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(dotsrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(dpllt_solver(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(extension(E),Y) :- !, remove_opt_path(E,Y).
+x_unwrap_module(extrasrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(kodkodsrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(library(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(plugins(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(prob_rewrite_rules(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(probcspsrc(X),Y) :- !, remove_opt_path(X,Y).
 x_unwrap_module(probltlsrc(X),Y) :- !, remove_opt_path(X,Y).
 x_unwrap_module(probpgesrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(probporsrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(probpromela(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(probsrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(prozsrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(smt_solvers_interface(X),Y) :- !, remove_opt_path(X,Y).
 x_unwrap_module(smtlib_solver(X),Y) :- !, remove_opt_path(X,Y).
 x_unwrap_module(symbolic_model_checker(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(prob_rewrite_rules(X),Y) :- !, remove_opt_path(X,Y).
-x_unwrap_module(extension(E),Y) :- !, remove_opt_path(E,Y).
-x_unwrap_module(wdsrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(symsrc(X),Y) :- !, remove_opt_path(X,Y).
 x_unwrap_module(synthesis(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(tclsrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(tcltkuisrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(visbsrc(X),Y) :- !, remove_opt_path(X,Y).
+x_unwrap_module(wdsrc(X),Y) :- !, remove_opt_path(X,Y).
 x_unwrap_module(Path,X) :- atom(Path),
     atom_chars(Path,PathChars),
     ( append(Base,[.,p,l],PathChars),
