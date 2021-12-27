@@ -32,6 +32,7 @@ is_library_module(gauge).
 is_library_module(heaps).
 is_library_module(json).
 is_library_module(lists).
+is_library_module(mutdict).
 is_library_module(ordsets).
 is_library_module(plunit).
 is_library_module(process).
@@ -511,6 +512,22 @@ library_module(logarr, [
 	aset/4,
 	alist/2
    ]).
+library_module(mutdict, [
+	is_mutdict/1,
+	list_to_mutdict/2,
+	new_mutdict/1,
+	mutdict_empty/1,
+	mutdict_size/2,
+	mutdict_gen/3,
+	mutdict_get/3,
+	mutdict_put/3,
+	mutdict_update/4,
+	mutdict_delete/2,
+	mutdict_clear/1,
+	mutdict_keys/2,
+	mutdict_values/2,
+	mutdict_items/2,
+	mutdict_append/2]).
 library_module(ordsets, [
 	is_ordset/1,		%  Set ->
 	list_to_ord_set/2,	%  List -> Set
