@@ -7,7 +7,7 @@
                           pairs_to_list/2,
                           git_revision/1,
                           format_with_colour/4,
-                          format_err/2, format_msg/2, format_warn/2,
+                          format_err/2, format_msg/2, format_msg_nl/2, format_warn/2,
                           start_terminal_colour/2, reset_terminal_colour/1
                           ]).
 
@@ -94,6 +94,8 @@ git_revision(Sha) :-
 
 
 format_msg(Str,Args) :- format_with_colour(user_output,[blue],Str,Args).
+format_msg_nl(Str,Args) :- % avoids issues with SICStus REPL/Console
+   format_with_colour(user_output,[blue],Str,Args), nl(user_output).
 format_err(Str,Args) :- format_with_colour(user_error,[red,bold],Str,Args).
 format_warn(Str,Args) :- format_with_colour(user_output,[yellow,bold],Str,Args).
 

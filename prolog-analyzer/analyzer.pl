@@ -261,7 +261,7 @@ load_problem_db(File) :-
    on_exception(error(existence_error(_,_),_),ensure_loaded(File), 
                   format_warn('% INFOLOG: Problem DB does not yet exist: ~w~n',[File])),
    (problem_db_creation(S,D)
-    -> format_msg('% INFOLOG: Loaded problem_db ~w (Sha:~w,  ~w)~n',[File,S,D])
+    -> format_msg_nl('% INFOLOG: Loaded problem_db ~w (Sha:~w,  ~w)',[File,S,D])
      ; format_warn('% INFOLOG: problem_db file empty: ~w~n',[File])).
 
 :- dynamic problem_db_entry/8, problem_db_creation/2, problem_db_keep/6.
@@ -273,7 +273,7 @@ load_problem_db(File) :-
  * @param F/N the predicate name and arity */
 infolog_predicate(Module,F/N) :- 
   infolog_predicate(F,N,Module),
-  format_msg('% INFOLOG: Excluding ~w/~w in module ~w~n',[F,N,Module]).
+  format_msg_nl('% INFOLOG: Excluding ~w/~w in module ~w',[F,N,Module]).
 
 /**
  * Avoid creating InfoLog warnings about the predicates listed in these facts.
@@ -293,11 +293,11 @@ reviewed(Hash,Category,Type,ErrorInfo,Location) :-
  * Update problem database; display new and removed problems.
  * @param S the open output file */
 gen_db_entries(S) :-  
-    format_msg('% INFOLOG: Updating problem database and displaying new problems~n',[]),
+    format_msg_nl('% INFOLOG: Updating problem database and displaying new problems',[]),
     format(S,'% INFOLOG DATABASE OF PROBLEMS~n',[]),
     git_revision(CurSha),
     datime(datime(Yr,Mon,Day,Hr,Min,Sec)),
-    format_msg('% INFOLOG: Sha : ~w, Date : ~w~n',[CurSha,datime(Yr,Mon,Day,Hr,Min,Sec)]),
+    format_msg_nl('% INFOLOG: Sha : ~w, Date : ~w',[CurSha,datime(Yr,Mon,Day,Hr,Min,Sec)]),
     format(S, '% Updated: Sha : ~w, Date : ~w~n~n',[CurSha,datime(Yr,Mon,Day,Hr,Min,Sec)]),
     format(S,':- dynamic problem_db_entry/8, problem_db_creation/2.~n~n~n',[]),
     (problem_db_creation(CrS,CrD) -> portray_clause(S,problem_db_creation(CrS,CrD))
@@ -321,13 +321,13 @@ gen_db_entries(S) :-
      portray_clause(S, problem_db_entry(Hash, Category, Type, ErrorInfo,Location, NewSha,Datime,Status) ),
     fail.
 gen_db_entries(_) :- 
-    format_msg('----~n% INFOLOG: The following problems were removed:~n',[]),
+    format_msg_nl('----~n% INFOLOG: The following problems were removed:',[]),
     problem_db_entry(Hash, Category, Type, ErrorInfo,Location, OldSha,OldDatime,_OldStatus),
     \+ problem_db_keep(Hash,Category,Type,ErrorInfo,Location,_),
     display_problem(Type,ErrorInfo,Location,Hash),
     format('  ~w (~w)~n',[OldDatime,OldSha]),
     fail.
-gen_db_entries(_) :- format_msg('----~n',[]).
+gen_db_entries(_) :- format_msg_nl('----',[]).
 
 % =========================================
 
@@ -556,7 +556,7 @@ complexity :- findall(complexity(NestingLevel,Calls,M,P,SL,EL,Vs,Unif,EUnif),
 %%
 % Print infolog problems of type "error" to the console
 lint :- start_analysis_timer(T), 
-        format_msg('%INFOLOG: Start LINT checking~n',[]),
+        format_msg_nl('%INFOLOG: Start LINT checking',[]),
         lint(error),
         stop_analysis_timer('Linting',T).
 
@@ -618,7 +618,7 @@ atom_matches(Pattern,Name) :- atom_codes(Pattern,Codes),
 % Export the found problems to a CSV file.
 % @param File the file name
 lint_to_csv_file(File) :- start_analysis_timer(T), 
-                          format_msg('Exporting to csv file: ~w~n',[File]),
+                          format_msg_nl('Exporting to csv file: ~w',[File]),
                           open(File,write,S), call_cleanup(lint_to_csv_stream(S),close(S)),
                           stop_analysis_timer('Linting CSV',T).
 
@@ -885,12 +885,12 @@ safe_defined_module(A) :- if(defined_module(A,_),true,format_err('*** Illegal mo
 
 %%
 % A wrapper for the dead code analysis in mode 'all', i.e. look at all not exported predicates whether they are used.
-dca :- format_msg('% INFOLOG: Looking for internal predicates which are not used~n',[]),
+dca :- format_msg_nl('% INFOLOG: Looking for internal predicates which are not used',[]),
        dca(all),print_dca(all).
 
 %%
 % A wrapper for the dead code analysis in mode 'cross', i.e. look at all exported predicates whether they are used by another module.
-dcax :- format_msg('% INFOLOG: Looking for exported predicates which are not used~n',[]),
+dcax :- format_msg_nl('% INFOLOG: Looking for exported predicates which are not used',[]),
    dca(cross),print_dca(cross).
 
 %%
@@ -1521,7 +1521,7 @@ analyze(InputFiles,CacheFile,TclCallFile) :-
          format_warn('% INFOLOG: Documentation coverage data could not be loaded.~n',[]))),
     analyse_files(InputFiles),
     (meta_user_pred_cache_needs_updating -> write_meta_user_pred_cache(CacheFile)
-     ; format_msg('% INFOLOG: meta_predicate cache up-to-date.~n',[])).
+     ; format_msg_nl('% INFOLOG: meta_predicate cache up-to-date.',[])).
 
 %%
 % A simpler variant of analyze/2. Uses a default path for the cache.
@@ -1531,13 +1531,13 @@ analyze(InputFiles) :- analyze(InputFiles,'','').
 load_cache_file('') :- !,
    format_warn('% INFOLOG: No meta_predicate cache file provided; analysis will be imprecise.~n',[]).
 load_cache_file(File) :-
-   format_msg('% INFOLOG: Loading meta_predicate cache file ~w~n',[File]),
+   format_msg_nl('% INFOLOG: Loading meta_predicate cache file ~w',[File]),
    catch(ensure_loaded(File),_,format(user_error,'### File ~w could not be loaded.~n',[File])).
 
 load_call_file('') :- !,
    format_warn('% INFOLOG: No external call file provided; dead code analysis will be imprecise.~n',[]).
 load_call_file(File) :-
-  format_msg('% INFOLOG: Loading external (Tcl/...) call file ~w~n',[File]),
+  format_msg_nl('% INFOLOG: Loading external (Tcl/...) call file ~w',[File]),
    catch(ensure_loaded(File),_,format_err('### File ~w could not be loaded.~n',[File])).
 
 
@@ -1548,16 +1548,16 @@ load_call_file(File) :-
 % @caution it's analyse_files, not analyze_files. #typodanger
 % @param InputFiles a list of files to analyze
 analyse_files(InputFiles) :-
-    format_msg('~n% INFOLOG: Starting analysis for: ~w~n',[InputFiles]),
+    format_msg_nl('~n% INFOLOG: Starting analysis for: ~w',[InputFiles]),
     start_analysis_timer(T0),
-    format_msg('% INFOLOG: precompiling library_modules',[]),nl,
+    format_msg_nl('% INFOLOG: precompiling library_modules',[]),
     precompile_library_modules,
     stop_analysis_timer('Precompiling Library Modules',T0),
-    format_msg('% INFOLOG: loading modules: ~w~n',[InputFiles]),
+    format_msg_nl('% INFOLOG: loading modules: ~w',[InputFiles]),
     start_analysis_timer(T1),
     use_source_modules(InputFiles),
     stop_analysis_timer('Reading Source Modules',T1),
-    format_msg('% INFOLOG: updating calls~n',[]),
+    format_msg_nl('% INFOLOG: updating calls',[]),
     start_analysis_timer(T2),
     update_call_module_info,
     compute_indexing_facts,
@@ -1567,9 +1567,9 @@ analyse_files(InputFiles) :-
 % Load one ore more source modules.
 % @param Files a module name or a list of module names
 use_source_modules([]) :- !.
-use_source_modules([H|T]) :- !, format_msg('% INFOLOG: loading module: ~w~n',[H]),
+use_source_modules([H|T]) :- !, format_msg_nl('% INFOLOG: loading module: ~w',[H]),
                                 use_module(H),
-                                format_msg('% INFOLOG: finished loading module: ~w~n',[H]),
+                                format_msg_nl('% INFOLOG: finished loading module: ~w',[H]),
                                 use_source_modules(T).
 use_source_modules(M) :- use_module(M).
 
@@ -1586,7 +1586,7 @@ start_analysis_timer(timer(R,T,W)) :- statistics(runtime,[R,_]),
 % @sideeffect print prints the time difference
 stop_analysis_timer(MSG,T) :- 
    stop_analysis_timer2(T,[runtime/RT,total_runtime/RTT,walltime/WT]),
-   format_msg('% INFOLOG: ~w Runtime: ~w ms (total: ~w ms, walltime: ~w ms)~n',[MSG,RT,RTT,WT]).
+   format_msg_nl('% INFOLOG: ~w Runtime: ~w ms (total: ~w ms, walltime: ~w ms)',[MSG,RT,RTT,WT]).
 
 %%
 % Compute the time difference since the initialization of the time.
@@ -2642,8 +2642,11 @@ stats :-
   format('Number of predicates: ~w~n',[Len]),
   keyclumped(SL,Groups),
   length(Groups,GLen),
-  format('Number of modules: ~w~n',[GLen]).
-  %write(Groups),nl.
+  format('Number of modules: ~w~n',[GLen]),
+  %write(Groups),nl,
+  findall(M-P,klaus(M,P,_,_), KL),
+  length(KL,KLen),
+  format('Number of clauses: ~w~n',[KLen]).
 
 :- dynamic provide_debug_for_module/1.
 %provide_debug_for_module(junit_tests).
