@@ -2634,6 +2634,17 @@ user:term_expansion(Term, Layout, Tokens, TermOut, Layout, [codeq | Tokens]) :-
 
 %% DETECT unnecessary unification foldl(Module:Pred,List,Start,Result) :- foldl2(List,Module:Pred,Start,Result).
 
+
+stats :-
+  findall(M-pred(P,N),predicate(M,P/N), L),
+  sort(L,SL),
+  length(SL,Len),
+  format('Number of predicates: ~w~n',[Len]),
+  keyclumped(SL,Groups),
+  length(Groups,GLen),
+  format('Number of modules: ~w~n',[GLen]).
+  %write(Groups),nl.
+
 :- dynamic provide_debug_for_module/1.
 %provide_debug_for_module(junit_tests).
 
@@ -2659,5 +2670,6 @@ infolog_help :-
   print('INFOLOG ENTRY: print_meta_calls(Module)'),nl,
   print('INFOLOG ENTRY: print_undocumented_sideeffects'), nl,
   print('INFOLOG ENTRY: sccs'),nl,
+  print('INFOLOG ENTRY: stats'),nl,
   nl,nl.
 :- infolog_help.
