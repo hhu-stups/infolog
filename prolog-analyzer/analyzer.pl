@@ -23,6 +23,9 @@ portray_message(informational, _).
 
 % :- op(300, fy, ~~).
 
+:- dynamic provide_debug_for_module/1.
+%provide_debug_for_module(junit_tests).
+
 % THE DYNAMIC PREDICATES WHICH ARE PART OF THE ANALYSIS
 
 :-  dynamic
@@ -2648,8 +2651,6 @@ stats :-
   length(KL,KLen),
   format('Number of clauses: ~w~n',[KLen]).
 
-:- dynamic provide_debug_for_module/1.
-%provide_debug_for_module(junit_tests).
 
 /**
  * Display a nice welcome message, listing many beautiful predicates to try.
