@@ -1879,6 +1879,9 @@ analyze_body(Call,Layout, CallingPredicate, DCG, _Info) :-
     assert_call(CallingPredicate, Module:recursive_call, Layout, DCG) ;
     assert_call(CallingPredicate, module_yet_unknown:Call, Layout, DCG)).
 
+% --------------
+
+
 % first look for local predicates in same module:
 find_meta_pred(META,From,MetaList,From:_) :-
     meta_pred(META,From,MetaList),
@@ -2189,6 +2192,9 @@ analyze_clause((:- multifile(X)), _Layout, Module, _File) :-
        !,
        pairs_to_list(X,L),
        maplist(add_fact2(is_multifile, Module),L).
+       
+analyze_clause((:- defspec(_,_)), _Layout, _Module, _File) :-
+       !. % ignore plspec defspec annotations; generate many errors for second argument
 
 analyze_clause(':-'(Body), Layout, Module, File) :- %portray_clause(query(Body,Layout)),
     !,
