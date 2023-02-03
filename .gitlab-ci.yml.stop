@@ -58,10 +58,10 @@ deploy:
   image: $CI_REGISTRY/stups/prob/prob-docker/internal/deployment:$DEPLOYMENT_IMAGE_VERSION
   variables:
     GIT_STRATEGY: none
-    DEPLOY_REMOTEDIR: "stupshome/stups/infolog"
+    DEPLOY_REMOTEDIR: "${DEPLOY_REMOTE_BASEDIR}/infolog"
   script:
     - cd resources/public
     - travis-custom-deploy sftp .
   environment:
     name: doc/infolog
-    url: https://www3.hhu.de/stups/infolog/
+    url: https://stups.hhu-hosting.de/infolog/
