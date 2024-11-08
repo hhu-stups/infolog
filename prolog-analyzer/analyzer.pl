@@ -1,4 +1,4 @@
-% (c) 2013-2019 Lehrstuhl fuer Softwaretechnik und Programmiersprachen,
+% (c) 2013-2024 Lehrstuhl fuer Softwaretechnik und Programmiersprachen,
 % Heinrich Heine Universitaet Duesseldorf
 % This file expands clause terms, runs some analysis on them,
 % and writes the results to CSV or EDN files.
@@ -1011,6 +1011,7 @@ print_meta_calls(_) :- format('===================~n',[]).
 uncovered_call(FromModule,FromQ,ToModule,Call,L1,L2) :- calling(FromModule,FromQ,ToModule,Call,L1,L2),
     (always_defined(Call) -> fail
      ; ToModule=built_in -> fail % we assume SICStus only assigns built_in if it exists
+     ; ignore_calls_to_module(ToModule) -> fail
      ; is_defined(ToModule,Call)
      -> fail, % comment in to only detect calls without definition
         \+ check_imported(ToModule,Call,FromModule) % it is defined but not imported
@@ -1046,6 +1047,9 @@ always_defined(fail/0).
 always_defined('~~'/1).  % ProB specific term expander; TO DO: get rid of this
 always_defined(F/N) :- functor(Call,F,N), meta_pred(Call,built_in,_).
 
+ignore_calls_to_module(hpattvars).
+ignore_calls_to_module(hprolog).
+ignore_calls_to_module(chr_runtime).
 
 
 % -----------------------------------------
@@ -1093,6 +1097,8 @@ non_unifying_call(Module,Call,FromModule,SL,EL) :-
    %next_stored_clause_nr(N), format('Analyzing clauses in Module: ~w (total clauses ~w)~n',[Module,N]),
    stored_call(Module,Call,FromModule,Layout),
    \+ stored_clause(Module,Call,_,_),
+   (stored_clause(Module,FromModule:Call,_,_) % TODO: check meta_predicate ann exists
+     -> fail ; true),
    Module \= built_in,
    Module \= undefined_module, % already reported as error
    functor(Call,Pred,Arity),
@@ -1669,7 +1675,7 @@ layout_sub_term([],N,[],Loc) :- !,
 layout_sub_term([H|T],N,Res,Loc) :- !,
     (N=<1 -> Res=H ; N1 is N-1, layout_sub_term(T,N1,Res,Loc)).
 layout_sub_term(Term,N,Res,Loc) :-
-    format_warn('~n*** Virtual position: ~w~n',[layout_sub_term(Term,N,Res,Loc)]), % can happen when add_args adds new positions which did not exist
+    %format_warn('~n*** Virtual position: ~w~n',[layout_sub_term(Term,N,Res,Loc)]), % can happen when add_args adds new positions which did not exist
     Res=Term.
 
 %%
@@ -2143,7 +2149,7 @@ analyze_clause((:- dynamic(X)), _Layout,Module,_File) :-
        !,
        pairs_to_list(X,L),
        exclude(infolog_predicate(Module),L,L1),
-       maplist(add_fact2(is_dynamic, Module),L1).
+       maplist(add_fact2(is_dynamic, Module),L1). %, nl,print(dynamic(X)),nl.
 
 analyze_clause((:- public(X)), _Layout,Module,_File) :-
        !,
