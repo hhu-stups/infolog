@@ -302,7 +302,10 @@ library_module(clpfd, [
 	fdset_subtract/3,
 	fdset_union/3,
 	fdset_union/2,
-	fdset_complement/2
+	fdset_complement/2,
+	
+	'$='/2, % in 4.10
+	'$=<'/2 % in 4.10
 		 ]).
 library_module(codesio, [
 	format_to_codes/3,
