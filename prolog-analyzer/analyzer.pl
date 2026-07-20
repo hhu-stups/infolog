@@ -1049,6 +1049,7 @@ always_defined(F/N) :- functor(Call,F,N), meta_pred(Call,built_in,_).
 
 ignore_calls_to_module(hpattvars).
 ignore_calls_to_module(hprolog).
+ignore_calls_to_module(prolog).
 ignore_calls_to_module(chr_runtime).
 
 
@@ -2565,6 +2566,8 @@ get_module(chr_constraint, 1, CallingModule, CallingModule, _Loc) :- depends_on(
 get_module('#<=>', 2, _CallingModule, clpfd, _Loc) :- defined_module(clpfd,_),!.
 get_module('#=', 2, _CallingModule, clpfd, _Loc) :- defined_module(clpfd,_),!.
 get_module('#=>', 2, _CallingModule, clpfd, _Loc) :- defined_module(clpfd,_),!.
+get_module('$=', 2, _CallingModule, clpfd, _Loc) :- defined_module(clpfd,_),!.
+get_module('$=<', 2, _CallingModule, clpfd, _Loc) :- defined_module(clpfd,_),!.
 get_module(Name, Arity, CallingModule, Module, Loc) :-
    %functor(Call, Name, Arity), findall(Prop, predicate_property(CallingModule:Call,Prop), Ls), print(props(Name,Arity,CallingModule,Ls)),nl,nl,trace,
    mk_problem(could_not_infer_module(Name, Arity, CallingModule),Loc),
