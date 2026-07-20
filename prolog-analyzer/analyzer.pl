@@ -1,4 +1,4 @@
-% (c) 2013-2024 Lehrstuhl fuer Softwaretechnik und Programmiersprachen,
+% (c) 2013-2026 Lehrstuhl fuer Softwaretechnik und Programmiersprachen,
 % Heinrich Heine Universitaet Duesseldorf
 % This file expands clause terms, runs some analysis on them,
 % and writes the results to CSV or EDN files.
@@ -702,7 +702,8 @@ infolog_problem(useless_import,warning,informat('Imported predicate not used: ~w
         uia,useless_import(From,M,P).
 infolog_problem(non_unifying_call,warning,informat('Call unifies with no clause: ~w:~w',[M,Call]),
                                         module_lines(FromModule,L1,L2)) :-
-    non_unifying_call(M,Call,FromModule,L1,L2).
+    non_unifying_call(M,Call,FromModule,L1,L2),
+    \+ ignore_non_unifiying_call(M,Call).
 infolog_problem(undocumented_sideeffect,warning,informat('Predicate ~w has undocumented side effect ~w',[P,SE]),module_pred(M,P)) :-
     find_all_sideeffects,
     has_undocumented_sideeffect(M:P,SE).
@@ -1946,17 +1947,9 @@ meta_pred(Var,_Module,_MetaList) :- var(Var),!,fail.
 meta_pred(Module:Call,Module,MetaList) :- !, meta_pred(Call,Module,MetaList).
 meta_pred(Call,Module,MetaList) :- meta_built_in_pred(Call,Module,MetaList),!.
 meta_pred(Call,Module,MetaList) :- meta_library_pred(Call,Module,MetaList),!.
-meta_pred(Call,Module,MetaList) :- meta_user_pred(Call,Module,MetaList), \+ ignore_meta_user_pred(Call,Module).
+meta_pred(Call,Module,MetaList) :- meta_user_pred(Call,Module,MetaList), 
+   \+ ignore_meta_user_pred(Call,Module).
 
-% the following meta_predicate annotations are just used for convenience to add module prefixes automatically
-% they do not call the argument
-ignore_meta_user_pred(add_failed_call_error(_),error_manager).
-ignore_meta_user_pred(add_internal_error(_,_),error_manager).
-ignore_meta_user_pred(module_info(_,_),module_information).
-% the following are blackboard keys for bb_get, ...:
-ignore_meta_user_pred(bb_safe_get(_,_),tools).
-ignore_meta_user_pred(bb_inc_by(_,_),tools).
-ignore_meta_user_pred(bb_inc(_),tools).
 
 
 % built ins which are *not* dealt with specially by DCG rules
@@ -2672,6 +2665,24 @@ stats :-
   findall(M-P,klaus(M,P,_,_), KL),
   length(KL,KLen),
   format('Number of clauses: ~w~n',[KLen]).
+
+% ------------------------
+
+
+% the following meta_predicate annotations are just used for convenience to add module prefixes automatically
+% they do not call the argument
+% ProB specific:
+ignore_meta_user_pred(add_failed_call_error(_),error_manager).
+ignore_meta_user_pred(add_internal_error(_,_),error_manager).
+ignore_meta_user_pred(module_info(_,_),module_information).
+% the following are blackboard keys for bb_get, ...:
+ignore_meta_user_pred(bb_safe_get(_,_),tools).
+ignore_meta_user_pred(bb_inc_by(_,_),tools).
+ignore_meta_user_pred(bb_inc(_),tools).
+
+ignore_non_unifiying_call(module_info,module_information).
+
+% -------------------------
 
 
 /**
