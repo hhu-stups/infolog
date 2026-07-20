@@ -1876,7 +1876,7 @@ analyze_body(OrigMETA, OrigLayout, CallingPredicate, DCG, Info) :-
 analyze_body(Module:Call,Layout, CallingPredicate, DCG, _Info) :-
   !,
   CallingPredicate = CModule:N/A,
-  ((CModule=Module,functor(Call,N,A)) ->
+  (CModule=Module,functor(Call,N,A) ->
     assert_call(CallingPredicate, Module:recursive_call, Layout, DCG) ;
     assert_call(CallingPredicate, Module:Call, Layout, DCG)).
 
@@ -1952,6 +1952,11 @@ meta_pred(Call,Module,MetaList) :- meta_user_pred(Call,Module,MetaList), \+ igno
 ignore_meta_user_pred(add_failed_call_error(_),error_manager).
 ignore_meta_user_pred(add_internal_error(_,_),error_manager).
 ignore_meta_user_pred(module_info(_,_),module_information).
+% the following are blackboard keys for bb_get, ...:
+ignore_meta_user_pred(bb_safe_get(_,_),tools).
+ignore_meta_user_pred(bb_inc_by(_,_),tools).
+ignore_meta_user_pred(bb_inc(_),tools).
+
 
 % built ins which are *not* dealt with specially by DCG rules
 % Note: extra argument is only added at top-level for meta_pred (different behaviour to DCG expansion):
