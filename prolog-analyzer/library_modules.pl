@@ -41,6 +41,7 @@ is_library_module(rem).
 is_library_module(samsort).
 is_library_module(sets).
 is_library_module(sockets).
+is_library_module(statistics).
 is_library_module(system).
 is_library_module(system3).
 is_library_module(tcltk).
@@ -670,6 +671,38 @@ library_module(sockets, [
 	socket_select/7
 
 		   ]).
+
+library_module(statistics, [
+	min/2,
+	max/2,
+	min_max/3,
+	range/2,
+	mode/2,
+	mean/2,
+	arithmetic_mean/2,
+	weighted_mean/3,
+	geometric_mean/2,
+	harmonic_mean/2,
+	central_moment/3,
+	skewness/2,
+	kurtosis/2,
+	ml_variance/2,
+	population_variance/2,
+	sample_variance/2,
+	unbiased_variance/2,
+	weighted_variance/3,
+	ml_standard_deviation/2,
+	population_standard_deviation/2,
+	sample_standard_deviation/2,
+	unbiased_standard_deviation/2,
+	weighted_standard_deviation/3,
+	covariance/3,
+	correlation/3,
+	median/2,
+	fractile/3,
+	normalize/2
+   ]).
+
 library_module(system, [
 	environ/2,
 	environ/3, % [PM] 4.1
